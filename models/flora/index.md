@@ -6,4 +6,4 @@
 
 # Subdirectories
 
-* [v1](v1/) - NVlabs/Flora v1 官方模型在 Ascend NPU 上的推理适配经验。
+* [v1](v1/) - NVlabs/Flora v1 官方模型在 Ascend NPU 上的 11 条推理适配经验。

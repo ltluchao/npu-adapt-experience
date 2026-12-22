@@ -20,9 +20,20 @@
           "npu-side": []
         },
         "inference": {
-          "cpu-side": [],
+          "cpu-side": [
+            "atlas-900-a3-ascend-910c/inference/cpu-side/rewarder-parallelism-pipeline-capacity-data-parallel-throughput.md",
+            "atlas-900-a3-ascend-910c/inference/cpu-side/rubric-no-thinking-decode-and-parser-fallback.md"
+          ],
           "npu-side": [
-            "atlas-900-a3-ascend-910c/inference/npu-side/gdn-forward-substitution-for-slow-triangular-solve.md"
+            "atlas-900-a3-ascend-910c/inference/npu-side/gdn-forward-substitution-for-slow-triangular-solve.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/fla-ub-capacity-override-avoids-64kib-fallback.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/fla-triton-approximate-gdn-kernel.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/explicit-mrope-position-ids-for-incremental-decode.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/replace-accelerate-dispatch-with-contiguous-layer-pipeline.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/terminal-score-prefix-constrained-decoding.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/terminal-w8a8-mlp-quantization-for-memory-and-latency.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/dense-reward-w8a8-output-drift-keep-bf16.md",
+            "atlas-900-a3-ascend-910c/inference/npu-side/rubric-cross-job-kv-cache-merge-batching-probe.md"
           ]
         }
       }

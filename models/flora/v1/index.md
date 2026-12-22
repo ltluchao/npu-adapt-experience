@@ -1,4 +1,4 @@
-<!-- description: NVlabs/Flora v1 官方模型在 Ascend NPU 上的推理适配经验。 -->
+<!-- description: NVlabs/Flora v1 官方模型在 Ascend NPU 上的 11 条推理适配经验。 -->
 
 # Concepts
 
@@ -6,4 +6,4 @@
 
 # Subdirectories
 
-* [atlas-900-a3-ascend-910c](atlas-900-a3-ascend-910c/) - Atlas 900 A3 / Ascend 910C 上的推理适配经验。
+* [atlas-900-a3-ascend-910c](atlas-900-a3-ascend-910c/) - Atlas 900 A3 / Ascend 910C 上的 11 条推理适配经验。

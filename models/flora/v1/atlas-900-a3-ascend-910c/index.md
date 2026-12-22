@@ -1,4 +1,4 @@
-<!-- description: Flora v1 定制推理适配在 Atlas 900 A3 / Ascend 910C 上的经验集合。 -->
+<!-- description: Flora v1 官方模型在 Atlas 900 A3 / Ascend 910C 上的推理适配经验集合。 -->
 
 # Concepts
 
@@ -6,5 +6,5 @@
 
 # Subdirectories
 
-* [inference](inference/) - 推理阶段：GDN 算子路径与数值边界。
+* [inference](inference/) - 推理阶段：GDN 算子、多 die 并行、量化、解码策略与数值边界。
 * [training](training/) - 训练阶段：暂无已发布经验。
