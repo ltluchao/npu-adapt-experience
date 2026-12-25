@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [torch_scatter.segment_csr 无 NPU kernel → 强制 CPU 回退](segment-csr-cpu-fallback.md)
