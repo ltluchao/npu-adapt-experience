@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "bev-e2e-prelabel",
+    "name": "BEV E2E Prelabel (driving)"
+  },
+  "version": {
+    "slug": "unversioned+custom.driving.r1",
+    "official_release": false,
+    "upstream_version": null,
+    "custom_suffix": "custom.driving.r1",
+    "base_verified": false
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}
