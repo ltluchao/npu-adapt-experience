@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [torch_npu 私有权重格式关闭：allow_internal_format=False](allow-internal-format-disable.md)
