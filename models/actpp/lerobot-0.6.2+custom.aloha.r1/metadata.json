@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "actpp",
+    "name": "ACT++ (LeRobot ACT)"
+  },
+  "version": {
+    "slug": "lerobot-0.6.2+custom.aloha.r1",
+    "official_release": false,
+    "upstream_version": "lerobot 0.6.2 (ACT policy, commit 1e3a158)",
+    "custom_suffix": "custom.aloha.r1",
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}
