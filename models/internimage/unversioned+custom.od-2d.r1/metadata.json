@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "internimage",
+    "name": "InternImage (OD 2D autolabel)"
+  },
+  "version": {
+    "slug": "unversioned+custom.od-2d.r1",
+    "official_release": false,
+    "upstream_version": null,
+    "custom_suffix": "custom.od-2d.r1",
+    "base_verified": false
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 / Ascend 910C"
+    }
+  }
+}
