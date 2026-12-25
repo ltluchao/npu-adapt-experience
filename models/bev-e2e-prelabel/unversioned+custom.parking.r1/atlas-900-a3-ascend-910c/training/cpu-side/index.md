@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [Bus error 定性 /dev/shm 耗尽，加大 shm 并提 worker 数](shm-bus-error-dataloader.md)
