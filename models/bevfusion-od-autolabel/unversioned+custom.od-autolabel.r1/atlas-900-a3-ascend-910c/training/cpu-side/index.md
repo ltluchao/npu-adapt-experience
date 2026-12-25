@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [Dockerfile 构建阶段未 source CANN set_env.sh：import torch_npu 缺 libascend_hal.so](dockerfile-cann-build-chain.md)
