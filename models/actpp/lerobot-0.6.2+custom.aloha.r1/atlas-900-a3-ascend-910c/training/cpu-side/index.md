@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [cudnn.deterministic 对 NPU 无效，确定性训练开关需替换](npu-deterministic-backward-knob.md)
