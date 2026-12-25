@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [mmdet3d CUDA 扩展不可编译：导入降级 + default_patcher 算子替换](mmdet3d-cuda-ext-degradation.md)
