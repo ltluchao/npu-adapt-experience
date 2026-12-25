@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [稀疏塔 dtype mismatch：autocast(device_type="npu", enabled=False) 强制 FP32](sparse-encoder-autocast-fp32.md)
