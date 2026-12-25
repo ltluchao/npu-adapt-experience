@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [mx-driving 稀疏自定义算子前向强制 fp32：custom_fwd cast_inputs](sparse-custom-fwd-fp32-cast.md)
