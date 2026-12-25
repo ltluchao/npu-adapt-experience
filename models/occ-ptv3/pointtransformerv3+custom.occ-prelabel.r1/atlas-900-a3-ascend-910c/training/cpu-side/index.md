@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [CANN 装在版本化路径：train/test 注入 TBE sys.path 与 ASCEND_* 环境变量](cann-tbe-path-injection.md)
