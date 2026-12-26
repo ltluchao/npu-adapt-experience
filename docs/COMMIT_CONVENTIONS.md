@@ -82,7 +82,7 @@ body without a blank separator   # 第二行必须为空行
 ## 5. 分支与 PR
 
 - 建议分支名：`<type>/<scope>-<short-topic>`，例如 `docs/commit-conventions`、`feat/flashocc-hccl-guide`；禁止直接向 `main` 推送。合并前必须获得非作者批准；当前唯一维护者 `@ltluchao` 的单维护者 PR-only 例外见 [MERGE_POLICY.md](MERGE_POLICY.md)。
-- 建议一个 PR 只做一件事：一条经验、一次结构迁移或一次规则修订。结构迁移产生的机械改动尽量单独成 PR，避免技术结论更新被改名 diff 掩盖。
+- 一个 PR 聚焦一个主题。同模型、版本和硬件目标的一批相关经验可合并投稿，每篇保留独立验证和适用边界。新模型或新版本先合入基础目录和首篇经验，后续投稿从最新 main 开始。结构迁移和规则修订单独提交。
 - PR 标题必须符合本规范。Squash 合并时 GitHub 会自动在标题末尾追加 ` (#PR号)`，所以标题连同该后缀的总长度不得超过 100 字符；PR 检查会按最终名称校验。PR 描述必须关联至少一个仓库内真实 issue（见第 6 节），并写清改了什么、影响哪些模型/版本/训练或推理分支/CPU 或 NPU 侧、证据与验证、公开边界。
 - **PR 内的每个提交也都会被检查。** 允许在开发分支上多次提交，但每个提交标题都要合规；合并时统一 squash 为一个 Conventional Commit。
 - 本地提交前可自检：
