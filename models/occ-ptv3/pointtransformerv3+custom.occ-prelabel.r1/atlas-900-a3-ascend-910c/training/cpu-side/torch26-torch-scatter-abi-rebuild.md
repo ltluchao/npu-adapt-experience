@@ -42,6 +42,8 @@ updated: 2026-12-25
 
 ## Limits
 
+- 上面是当时的命令，未强制选择源码。复现时固定目标版本并加 `--no-binary=torch-scatter --no-deps`，先安装匹配的依赖，核对构建日志，避免重新装入不兼容的 wheel 或替换现有 torch。
+
 - 源码编译要求环境内具备匹配的编译工具链与已安装 torch 的头文件（--no-build-isolation 使构建直接使用环境内 torch）。
 - 每次 torch 大版本升级，配套 C++ 扩展（torch_scatter 等）都需随目标版本重编译，预编译 wheel 只对构建时的 torch ABI 有效。
 - 导入异常类型问题（OSError 逃逸 ImportError 兜底）及依赖解耦处理另见 `torch26-scatter-lazy-import-oserror.md`。
