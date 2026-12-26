@@ -14,14 +14,22 @@
 1. 按 `模型 → 版本 → 硬件目标 → 训练/推理 → CPU 侧/NPU 侧` 定位；目录命名与版本来源按 [TAXONOMY.md](TAXONOMY.md)。
 2. 复制 [TAXONOMY.md](TAXONOMY.md#5-唯一固定模板experience) 的固定模板，填全 frontmatter 与 `Context`、`Analysis`、`Change`、`Verification`、`Limits` 五个标题；不增加其他二级标题，未知环境写 `unknown`。
 3. 把经验正文放到对应叶子目录。新增普通经验不需要修改 `metadata.json`；只有新建或调整模型版本、官方基线和硬件目标时才更新版本 metadata。
-4. 用 OKF 工具生成/更新 `index.md`；保持目录结构、链接与索引一致。不需要逐条编辑 `log.md`，也不需要为了新增经验修改测试里的统计数。
+4. 在仓库根目录运行 `python scripts/sync_indexes.py`，提交正文及命令列出的索引改动。脚本按文件名排序，保留目录说明。无需改动日志或测试统计数。
 5. 本地运行：
 
    ```bash
+   python scripts/sync_indexes.py --check
    python scripts/validate_repo.py
    python -m unittest discover -s tests -v
    python scripts/check_commit_message.py --kind commit --range origin/main..HEAD
    ```
+
+## 多人投稿与合并冲突
+
+- **新模型或新版本**先提交一份 PR，包含版本 `metadata.json`、首篇有验证的经验和自动生成的索引。先把正文放到真实硬件目录下的训练或推理叶子目录，脚本会补齐同一目标下的各级索引。等它合入后，其他贡献从最新 main 开始。
+- **已有目录**只需编写经验正文并运行上述命令。同模型、版本和硬件目标的一批相关经验可以放在一个 PR，仍须每篇只记录一个根因或修复决策，并逐篇说明证据和限制。
+- **更新分支时遇到冲突**先人工核对正文和元数据。若剩余冲突只涉及索引里的自动链接列表，运行 `python scripts/sync_indexes.py --resolve` 从当前文件重建。检查 `git diff`，确认两边的经验都已收录，再逐个暂存已核对的索引并重新运行校验。脚本不会暂存、提交或推送。手写说明发生冲突时先人工合并说明。
+- `--check` 只报告需要更新的索引，不写文件。CI 会通过单元测试检查目录和正文的对应关系。索引仍随正文合入 main，AI 可以直接读取。
 
 ## 内容底线
 
