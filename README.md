@@ -25,7 +25,7 @@
 models/
 └── <model>/
     └── <version>/
-        ├── metadata.json       # 模型、官方基线、定制后缀与硬件目标
+        ├── metadata.json       # 模型、版本与硬件目标
         └── <hardware-target>/
             ├── training/{cpu-side,npu-side}/
             └── inference/{cpu-side,npu-side}/
@@ -33,13 +33,11 @@ models/
 
 **只有一种内容文档：`Experience`。** 不设 `host-advice`、`profile.md`、`case-studies/`、`assets/` 或长迁移报告。图片、时间线、完整日志和长背景留在仓库外原始归档；`index.md` 由 OKF 工具自动维护，不再要求逐条维护仓库级更新日志。
 
-## 模型准入与版本
+## 模型准入
 
-- **只收录有明确公开版本号的开源模型。** 在版本目录的 `metadata.json` 中提供模型开源仓库、适用许可证及其链接、可核验的模型版本号和版本页面。
-- 定制模型也必须公开开源，并可追溯到有版本号的开源基线。仅上游开源的私有派生模型不收录。
-- 无法确认开源许可或版本号时暂缓投稿。不得用 `unversioned`、分支名、提交哈希、内部修订号或框架版本代替模型版本号。
-- 历史条目暂时保留，旧版 metadata 不代表开源来源已核实。向已有目录新增经验也须满足新规范，详见 [版本证据模板](TAXONOMY.md#6-metadatajson)。
-- CANN、PyTorch、torch_npu、驱动版本不进目录名，记录在每条经验的 `stack_*` 字段。
+**模型必须开源，并且有版本号。**
+
+## 经验模板
 
 每条 `Experience` 的 frontmatter 字段固定：
 
