@@ -7,3 +7,4 @@
 * [loss log variables are different across GPUs：tensor([0.0]) 判 False](log-vars-key-mismatch-ranks.md)
 * [map_annos 10.36GiB blob 全量驻留 shm + COW 泄漏：mmap 懒加载治理](mapannos-store-mmap.md)
 * [双机 NPU 训练重启前确认旧任务退出和资源回落](restart-hygiene-fork-storm.md)
+* [多卡 DataLoader 报 Bus error 时排查容器共享内存](shm-bus-error-dataloader.md)
