@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "rfdetr",
+    "name": "RF-DETR (OD autolabel)"
+  },
+  "version": {
+    "slug": "unversioned+custom.23d-union.r1",
+    "official_release": false,
+    "upstream_version": null,
+    "custom_suffix": "custom.23d-union.r1",
+    "base_verified": false
+  },
+  "targets": {
+    "atlas-900-a2-ascend-910b": {
+      "display": "Atlas 900 A2 / Ascend 910B"
+    }
+  }
+}

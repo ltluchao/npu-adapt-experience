@@ -17,5 +17,6 @@ okf_version: "0.1"
 * [flora](flora/) - Flora 视频数据引擎的模型版本与 NPU 适配经验。
 * [internimage](internimage/)
 * [occ-ptv3](occ-ptv3/)
+* [rfdetr](rfdetr/)
 * [smolvla](smolvla/)
 * [yolo26](yolo26/) - YOLO26-seg 多光谱分割模型的 NPU 训练适配经验。
