@@ -42,7 +42,7 @@ updated: 2026-12-25
   # 前置：确认本机无其他在跑 HCCL 任务；或仅删除归属与时间戳明确属于
   # 已退出任务的残留文件。先核对再删。
   ls -l /dev/shm/hccl* /dev/shm/xccl*
-  rm -rf /dev/shm/hccl* /dev/shm/xccl*
+  # 只列出候选项。交由管理员核实归属后逐项处置，无法确认则保留。
   ```
 
 - 回滚说明：删除不可逆。误删仍在运行任务的 HCCL 共享内存会导致其组网失败，无法原地恢复，只能协调对方重启该任务重建会话。
@@ -55,5 +55,5 @@ updated: 2026-12-25
 ## Limits
 
 - 根因为推断，未留存端口占用或 shm 残留的直接证据。同类现象再次出现时，建议按"先等待观察 → 仍失败再清残留 → 仍失败再补超时"逐项应用并记录结果，以确认有效措施。
-- `rm -rf /dev/shm/hccl* /dev/shm/xccl*` 为通配删除：执行前必须确认无在跑 HCCL 任务；误删他任务共享内存不可回滚，只能重启该任务恢复（见 Change 回滚说明）。
+- 禁止通配删除共享内存。先确认本机没有在跑的 HCCL 任务，再核实每个残留文件对应的作业已退出。
 - 端口绑定失败属重启时序类问题；配套重启纪律（内存回落/AICore 清零）见 bev-e2e-prelabel 泊车版 `../../../../../bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/restart-hygiene-fork-storm.md`；初始化超时加固（含 `HCCL_SOCKET_IFNAME=<BUSINESS_NET_IF>`）见同模型 `../../../../../bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/hccl-connect-timeout-16die.md`。
