@@ -2,8 +2,8 @@
 type: Experience
 kind: fix
 id: efficientsam3/unversioned+custom.cleanretrain.r1/atlas-900-a3-ascend-910c/training/cpu-side/sanity-check-device-landing
-title: 落位自检拦截静默 CPU 回退（慢 10 倍、显存恒 0）
-summary: 补丁未应用时训练慢 10 倍、显存占用恒 0——模型静默落在 CPU；新增 sanity_check_gpu.py 断言设备落位（"Model landed on ... — 疑似静默 CPU 回退"），启动即拦截。
+title: 落位自检拦截静默 CPU 回退
+summary: 补丁未应用时模型静默落在 CPU；新增 sanity_check_gpu.py 断言设备落位（"Model landed on ... — 疑似静默 CPU 回退"），启动即拦截。
 model: efficientsam3
 version: unversioned+custom.cleanretrain.r1
 target: atlas-900-a3-ascend-910c
@@ -29,7 +29,7 @@ updated: 2026-12-22
 
 ## Analysis
 
-- 静默 CPU 回退的表状是「训练慢 10 倍 + 显存占用恒 0」；不报错、不崩，浪费整轮训练后才被发现。
+- 训练能启动不代表模型已放到 NPU。检查参数所在设备可在第一步训练前发现落位错误。
 
 ## Change
 

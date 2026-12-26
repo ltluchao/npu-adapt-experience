@@ -2,4 +2,5 @@
 
 # Concepts
 
-* [落位自检拦截静默 CPU 回退（慢 10 倍、显存恒 0）](sanity-check-device-landing.md)
+* [PYTHONPATH 追加而非覆盖（覆盖会丢 CANN tbe 模块）](pythonpath-append-not-overwrite.md)
+* [落位自检拦截静默 CPU 回退](sanity-check-device-landing.md)
