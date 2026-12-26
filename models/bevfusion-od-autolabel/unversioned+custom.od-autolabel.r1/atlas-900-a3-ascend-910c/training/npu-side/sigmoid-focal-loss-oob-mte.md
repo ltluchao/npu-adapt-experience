@@ -40,9 +40,10 @@ updated: 2026-12-25
 
 ```python
 def sigmoid_focal_loss(pred, target, gamma=2.0, alpha=0.25, weight=None, reduction="mean"):
+    # 示意代码仅处理 0..C，负值和越界标签要先按训练约定过滤或掩码。
     num_class = pred.size(1)                # C=9（不含背景）
     target_onehot = F.one_hot(target, num_class + 1)  # 含背景位，消除越界
-    target_onehot = target_onehot[:, :num_class]      # 截去背景位
+    target_onehot = target_onehot[:, :num_class].to(pred.dtype)      # 截去背景位
     ...
     return F.binary_cross_entropy_with_logits(pred, target_onehot, ...)
 ```
