@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [PYTHONPATH 追加而非覆盖（覆盖会丢 CANN tbe 模块）](pythonpath-append-not-overwrite.md)
