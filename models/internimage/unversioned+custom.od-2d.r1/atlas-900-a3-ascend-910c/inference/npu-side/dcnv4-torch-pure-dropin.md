@@ -42,7 +42,7 @@ updated: 2026-12-25
 
 ## Verification
 
-- 内部标注数据的一条验证 clip（clip 名与帧/框样本明细按脱敏要求不公开）：GPU vs NPU 输出 JSON 框数全等、数值 MAE=0 / max=0 / p95=0（逐位一致；md5 不同仅来自 3 帧 occluded 标志翻转）。
+- 内部标注数据的一条验证 clip（clip 名与帧/框样本明细按脱敏要求不公开）：GPU vs NPU 输出 JSON 框数全等、数值 MAE=0 / max=0 / p95=0（仅数值字段一致，部分遮挡标志有差异，文件并非完全相同）。
 
 ## Limits
 

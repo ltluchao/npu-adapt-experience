@@ -2,4 +2,5 @@
 
 # Concepts
 
+* [NPU 架构号查 GPU shm_size_dict 落空 → 硬编码 cuda_capability 绕过](cuda-capability-shm-size-hardcode.md)
 * [DCNv4 CUDA 扩展 → 纯 torch drop-in 重写（grid_sample 路径）](dcnv4-torch-pure-dropin.md)
