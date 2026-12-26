@@ -3,3 +3,4 @@
 # Concepts
 
 * [bev_infos None 异常帧跳过 + 日志反查剔除坏 clip](bev-infos-none-frame-filter.md)
+* [HCCL 16 die 组网缺少一个 rank 时以 14 die 配置恢复训练](hccl-connect-timeout-16die.md)
