@@ -13,11 +13,44 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.validate_repo import collect_stats, parse_frontmatter, validate_repo  # noqa: E402
+from scripts.validate_repo import check_model_source, collect_stats, parse_frontmatter, validate_repo  # noqa: E402
 
 VERSION = "models/flashocc/flashoccv2+custom.fisheye.r1"
 TARGET = VERSION + "/atlas-900-a3-ascend-910c"
 EXAMPLE = TARGET + "/training/cpu-side/mmcv-cuda0-literal-check-use-torchrun.md"
+
+SOURCE = {
+    "open_source": True,
+    "repository": "https://code.test/team/model",
+    "license": "Apache-2.0",
+    "license_url": "https://code.test/team/model/blob/v1/LICENSE",
+    "model_version": "v1",
+    "version_url": "https://code.test/team/model/releases/tag/v1",
+}
+
+
+class ModelSourceTests(unittest.TestCase):
+    def test_official_source_and_version_required(self) -> None:
+        version = dict(official_release=True, upstream_version="v1", base_verified=True)
+        self.assertFalse(check_model_source(SOURCE, version, "v1"))
+        for change in ({"open_source": False}, {"license": "proprietary"}, {"license_url": ""},
+                       {"model_version": "v2"}, {"repository": "file:///tmp/foo"},
+                       {"version_url": "https://localhost/v1"}, {"repository": "https://example.org/team/demo"}):
+            with self.subTest(change=change):
+                self.assertTrue(check_model_source(SOURCE | change, version, "v1"))
+        for tag in ("main", "latest", "unknown", "unversioned", "deadbeef", "r1", "", None):
+            with self.subTest(tag=tag):
+                self.assertTrue(check_model_source(SOURCE | {"model_version": tag},
+                                version | {"upstream_version": tag}, str(tag)))
+
+    def test_custom_requires_both_releases(self) -> None:
+        version = dict(official_release=False, upstream_version="ModelV2", base_verified=True)
+        slug = "modelv2+custom.variant.r1"
+        self.assertTrue(check_model_source(SOURCE, version, slug))
+        source = SOURCE | {"upstream_url": "https://code.test/base/releases/ModelV2"}
+        self.assertFalse(check_model_source(source, version, slug))
+        self.assertTrue(check_model_source(source, version, "unversioned+custom.variant.r1"))
+        self.assertTrue(check_model_source(source, version | {"base_verified": False}, slug))
 
 
 class ValidatorTests(unittest.TestCase):
@@ -59,6 +92,11 @@ class ValidatorTests(unittest.TestCase):
         text = (self.root / EXAMPLE).read_text(encoding="utf-8").replace(f"id: {old_id}", f"id: {new_id}")
         target = self.root / TARGET / "training/cpu-side/auto-discovered.md"
         target.write_text(text, encoding="utf-8")
+        self.assertTrue(any("schema 2 is historical only" in e for e in self.errors()))
+        path = self.root / VERSION / "metadata.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        meta.update(schema_version=3, source=SOURCE | {"upstream_url": "https://code.test/base/FlashOCCV2"})
+        path.write_text(json.dumps(meta), encoding="utf-8")
         self.assertEqual([], self.errors())
         after = collect_stats(self.root)
         self.assertEqual(before["experiences"] + 1, after["experiences"])
