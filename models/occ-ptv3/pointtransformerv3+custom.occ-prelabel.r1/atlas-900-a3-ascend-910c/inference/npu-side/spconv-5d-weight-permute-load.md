@@ -43,7 +43,7 @@ if isinstance(value, torch.Tensor) and value.dim() == 5 and "weight" in key:
 
 ## Verification
 
-- occ voxel GT 生成链路与本条装载实现完全相同（交付 infer 脚本同一装载实现与 mx_driving.spconv 接口层）：GPU 训练 checkpoint 重排后 `load_state_dict(strict=True)` 通过，同输入下 GPU 与 NPU 输出做对象级对比，统计 2024 样本：位置 MAE 0.0243 m（最大 4.66 m）、尺度三轴 MAE 0.0136 m、偏航 MAE 0.0012 rad（0.07°）、速度 MAE 0.26 m/s、对象得分 MAE 0.004。轴序若排列错误，稀疏卷积输出会系统性偏离，无法达到上述毫米级一致。
+- occ voxel GT 生成链路与本条装载实现完全相同（交付 infer 脚本同一装载实现与 mx_driving.spconv 接口层）：GPU 训练 checkpoint 重排后 `load_state_dict(strict=True)` 通过，同输入下 GPU 与 NPU 输出做对象级对比，统计 2024 样本：位置 MAE 0.0243 m（最大 4.66 m）、尺度三轴 MAE 0.0136 m、偏航 MAE 0.0012 rad（0.07°）、速度 MAE 0.26 m/s、对象得分 MAE 0.004。该对照覆盖整条推理链，存在较大单样本误差，不能替代逐层数值检查。
 - BEV lidarseg 推理链路以同一路径装载 GPU 训练权重并完成推理出结果；该链路未留存数值对照记录，其正确性由 voxel 链路同装载实现的数值对照背书。
 
 ## Limits
