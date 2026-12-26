@@ -3,7 +3,7 @@ type: Experience
 kind: fix
 id: occ-ptv3/pointtransformerv3+custom.occ-prelabel.r1/atlas-900-a3-ascend-910c/training/npu-side/hccl-port-residue-ej0003
 title: HCCL EJ0003 端口绑定失败（重启后）：清 /dev/shm 残留 + 延时重启 + 超时加固
-summary: `Communication_Error_Bind_IP_Port(EJ0003): Failed to bind the IP port`——重启训练后出现。处置序列：等 1-2min → 清 /dev/shm 残留（确认无在跑 HCCL 任务）→ 带 HCCL_CONNECT_TIMEOUT=7200 重启，组网恢复。残留根因未留存占用证据，属推断。同类初始化超时加固在 bev-e2e-prelabel 泊车版另见 HCCL_CONNECT_TIMEOUT / HCCL_SOCKET_IFNAME=<BUSINESS_NET_IF> 条目。
+summary: `Communication_Error_Bind_IP_Port(EJ0003): Failed to bind the IP port`——重启训练后出现。处置序列：等 1-2min → 清 /dev/shm 残留（确认无在跑 HCCL 任务）→ 带 HCCL_CONNECT_TIMEOUT=7200 重启，组网恢复。残留根因未留存占用证据，属推断。同类初始化超时加固在 MapTR 架构关联的泊车工程另见 HCCL_CONNECT_TIMEOUT / HCCL_SOCKET_IFNAME=<BUSINESS_NET_IF> 条目。
 model: occ-ptv3
 version: pointtransformerv3+custom.occ-prelabel.r1
 target: atlas-900-a3-ascend-910c
@@ -56,4 +56,4 @@ updated: 2026-12-25
 
 - 根因为推断，未留存端口占用或 shm 残留的直接证据。同类现象再次出现时，建议按"先等待观察 → 仍失败再清残留 → 仍失败再补超时"逐项应用并记录结果，以确认有效措施。
 - 禁止通配删除共享内存。先确认本机没有在跑的 HCCL 任务，再核实每个残留文件对应的作业已退出。
-- 端口绑定失败属重启时序类问题；配套重启纪律（内存回落/AICore 清零）见 bev-e2e-prelabel 泊车版 `../../../../../bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/restart-hygiene-fork-storm.md`；初始化超时加固（含 `HCCL_SOCKET_IFNAME=<BUSINESS_NET_IF>`）见同模型 `../../../../../bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/hccl-connect-timeout-16die.md`。
+- 端口绑定失败属重启时序类问题；配套重启纪律（内存回落/AICore 清零）见 MapTR 架构关联的泊车工程 `../../../../../maptr/custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/restart-hygiene-fork-storm.md`；初始化超时加固（含 `HCCL_SOCKET_IFNAME=<BUSINESS_NET_IF>`）见同模型 `../../../../../maptr/custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/hccl-connect-timeout-16die.md`。
