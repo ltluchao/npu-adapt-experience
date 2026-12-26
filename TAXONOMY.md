@@ -33,7 +33,12 @@
 - **阶段**：只取 `training` 或 `inference`。
 - **侧**：只取 `cpu-side` 或 `npu-side`，指经验的主要落点，不表示只有这一侧受影响。
 
-## 2. 版本标识
+## 2. 开源模型与版本准入
+
+**两项条件必须同时满足。**
+
+1. 实际适配的模型有公开可访问的源码和明确适用的开源许可证。评审人须核对许可范围，包括经验依赖的模型实现和权重。仅提供论文、API、下载链接或限制为内部使用的模型均不符合要求。
+2. 模型有上游正式发布的版本号或带版本号的公开标签，且投稿人能指出与实测一致的版本页面。框架、算子库、驱动、镜像或依赖包的版本号不能单独证明模型版本。分支名、裸提交哈希、日期占位和内部修订号均不能替代。
 
 ### 2.1 官方版本
 
@@ -61,13 +66,7 @@
 models/flashocc/flashoccv2+custom.fisheye.r1/
 ```
 
-只有确认基于对应官方基线时才能使用其前缀。无法确认时：
-
-```text
-unversioned+custom.<变体>.r<N>
-```
-
-并在 metadata 写 `upstream_version: null`、`base_verified: false`；不得把“参考了某模型的思路”写成“基于官方某版本”。一个版本目录名最多出现一个 `+`。
+上述示例仅说明命名。派生实现必须同样开源并具有公开版本号，提供派生版本和上游基线的发布依据。不得以开源基线为私有派生模型背书。无法核实基线时暂缓收录，禁止新增 `unversioned+custom.*`。一个版本目录名最多出现一个 `+`。
 
 ## 3. 目录布局
 
@@ -185,19 +184,28 @@ updated: YYYY-MM-DD
 
 ## 6. metadata.json
 
-每个版本目录一个，只记录模型、版本来源和允许的硬件目标；不登记经验文件清单：
+每个版本目录一份。新增投稿使用 schema 3，模型证据按版本填写一次。以下为虚构的公开派生模型模板，示例地址不可用于投稿。
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
+  "source": {
+    "open_source": true,
+    "repository": "https://example.org/team/demo-fisheye",
+    "license": "Apache-2.0",
+    "license_url": "https://example.org/team/demo-fisheye/blob/v1.0/LICENSE",
+    "model_version": "v1.0",
+    "version_url": "https://example.org/team/demo-fisheye/releases/tag/v1.0",
+    "upstream_url": "https://example.org/upstream/demo/releases/tag/v2.0"
+  },
   "model": {
-    "slug": "flashocc",
-    "name": "FlashOCC"
+    "slug": "demo",
+    "name": "Demo"
   },
   "version": {
-    "slug": "flashoccv2+custom.fisheye.r1",
+    "slug": "v2.0+custom.fisheye.r1",
     "official_release": false,
-    "upstream_version": "FlashOCCV2",
+    "upstream_version": "v2.0",
     "custom_suffix": "custom.fisheye.r1",
     "base_verified": true
   },
@@ -213,8 +221,10 @@ updated: YYYY-MM-DD
 - `targets` 的键必须与版本目录下的硬件目标目录一一对应；每个目标只保留 `display`，不再写 `documents` 数组或逐篇登记路径。
 - 经验由文件系统自动发现：`models/` 下所有非保留 Markdown 都必须是符合 `<target>/<stage>/<side>/<slug>.md` 的 `Experience`；校验器直接读取正文、frontmatter 与路径，不再依赖文档登记清单。
 - 新增或修改普通经验只需增加/编辑对应 Markdown，不需要修改 metadata；新建模型版本、确认基线或新增硬件目标时才更新 metadata。
-- 官方版本：`official_release: true`、`custom_suffix: null`、`upstream_version` 为官方原始版本、`base_verified: true`。
-- 定制版本：`official_release: false`，`custom_suffix` 等于目录 `+` 后部分；确认官方基线时 `upstream_version` 非空且 `base_verified: true`；`unversioned+custom.*` 必须 `upstream_version: null` 且 `base_verified: false`。
+- `source.open_source` 必须为布尔值 `true`。填写实际适配模型的公开仓库、开源许可证名称和许可正文链接。版本页应可公开核实模型版本。链接均用完整 HTTPS 地址，由评审人核对真实性与适用范围。
+- 官方版本使用 `official_release: true`、`custom_suffix: null`、`base_verified: true`，`source.model_version` 与 `version.upstream_version` 均写官方原始版本号。省略 `source.upstream_url`。
+- 定制版本使用 `official_release: false`、`base_verified: true`，`custom_suffix` 等于目录 `+` 后部分。用 `source.model_version`、`source.version_url` 标明派生模型公开版本，用 `version.upstream_version`、`source.upstream_url` 标明开源上游基线。目录前缀取上游版本号的小写形式。
+- 历史存量暂不迁移。校验器用 `scripts/legacy_versions.json` 记录提交 `694db8d` 时每个旧版本的元数据和经验路径集合摘要。既有正文可在原路径纠错。新增经验、变更经验路径或调整元数据时先补齐 schema 3，禁止扩充历史豁免。无版本目录应迁移至已核实的版本目录后再投稿。
 - metadata 是事实登记，不放说明文章、报告路径、状态或自由备注。
 
 ## 7. 质量与演进

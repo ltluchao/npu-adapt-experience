@@ -37,7 +37,7 @@
 scope 用来定位影响范围，不是自由标签：
 
 - **仓库级**：`repo`、`governance`、`ci`、`tools`、`tests`；
-- **模型内容**：`<模型标识>/<版本标识>/<training|inference>/<cpu-side|npu-side>`，例如 `flashocc/flashoccv2/training/npu-side` 或 `flashocc/unversioned+custom.fisheye.r1/training/npu-side`；
+- **模型内容**：`<模型标识>/<版本标识>/<training|inference>/<cpu-side|npu-side>`，例如 `flashocc/flashoccv2/training/npu-side` 或 `flashocc/flashoccv2+custom.fisheye.r1/training/npu-side`；
 - **跨分支/跨模型结构**：`models`、`templates`、`docs`。
 
 scope 只能使用小写 ASCII 字符 `[a-z0-9._+-]`，层级用 `/` 分隔，不能有空段、大写或空格。版本标识中的 `+` 是定制派生版本的分隔符，可以原样出现在 scope 中；其他特殊字符在 scope 中使用符合上述字符集的小写形式。版本语义与目录规则见 [TAXONOMY.md](../TAXONOMY.md)。
@@ -48,7 +48,7 @@ scope 只能使用小写 ASCII 字符 `[a-z0-9._+-]`，层级用 `/` 分隔，�
 
 ```text
 feat(flashocc/flashoccv2/training/npu-side): add HCCL float64 guidance
-feat(flashocc/unversioned+custom.fisheye.r1/training/npu-side): add operator guidance
+feat(flashocc/flashoccv2+custom.fisheye.r1/training/npu-side): add operator guidance
 fix(flashocc/v1.2.0/inference/cpu-side): correct GT version constraint
 refactor(models): split training and inference branches
 docs(governance): explain squash-only merge policy

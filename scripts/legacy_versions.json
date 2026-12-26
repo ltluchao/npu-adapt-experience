@@ -1,0 +1,16 @@
+{
+  "models/actpp/lerobot-0.6.2+custom.aloha.r1": "f3a8bf0e717b4fcc7a10745f36bb8fe3c4c9670ae39af5b4ca0da6dd9f92b5e8",
+  "models/bev-e2e-multitask/unversioned+custom.multitask.r1": "09254b1ada5fe3ff8b43b850a617db622cade2f49ffae972377e67769401ed7b",
+  "models/bev-e2e-prelabel/unversioned+custom.driving.r1": "022551a827354b93cb614f41be35a8fb0658e0c099e17f3c987de55356930015",
+  "models/bev-e2e-prelabel/unversioned+custom.parking.r1": "edffab56ee33a2c715f1e434088dc10ce2662792239c7458441368a2175cb6cb",
+  "models/bevfusion-od-autolabel/unversioned+custom.od-autolabel.r1": "36a345c3f215fb3a397d315f870ac580be406ea5727e95abe3479a2815db0bbc",
+  "models/bevfusion-od-autolabel/unversioned+custom.od-autolabel.r2": "d92426a92930692e20cbc6ab920ca594274aea8744f09612743890035f81357d",
+  "models/efficientsam3/unversioned+custom.cleanretrain.r1": "882d2aa23ff6a20b550c0a514a1915089f004e599704d500e0a7f5ba434a20a5",
+  "models/efficientsam3/unversioned+custom.evm-dctrl.r1": "040986a0cf9c305a87a0b84f9e5e1b27e9d27452f02404427077abaacbb4be09",
+  "models/flashocc/flashoccv2+custom.fisheye.r1": "7519d4633c161a463b3f1cfe61a283af9237c07beb6a7f1f5b1d9739cd13c97a",
+  "models/flora/v1": "fa40e499a32ef7ee5f12c6059241afd7e841b02f44913ca97933d088a94c136f",
+  "models/internimage/unversioned+custom.od-2d.r1": "f2e460104b92433a6606850f19eda5816e1c0a5184360ba46be67b6bae2054a5",
+  "models/occ-ptv3/pointtransformerv3+custom.occ-prelabel.r1": "719b09be8cd3c9d621196a972b7be0b48e8e1e0f2a60a61774763e26fe217ce1",
+  "models/smolvla/lerobot-0.5.2+custom.manipulation.r1": "3b60da2bf58ac7dc6f609fe24df4ea9cf8516fb21719bbc2a9de385ff62d8e6a",
+  "models/yolo26/8.4.11+custom.multispectral-seg.r1": "79e0548adf7d43b45242e733193d4660427bb5984b4deff8c3ed520c718c0ff7"
+}
