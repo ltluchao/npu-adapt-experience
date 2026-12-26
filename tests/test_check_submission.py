@@ -42,3 +42,12 @@ class SubmissionTests(unittest.TestCase):
         self.add("new")
         with self.assertRaises(ValueError):
             prepare(self.root, self.root.parent / "preview", strict=True)
+
+    def test_version_move_requires_metadata_and_all_original_paths(self):
+        old = ["models/old/v1/" + p for p in ("metadata.json", "a/training/cpu-side/fix.md")]
+        new = [p.replace("/old/", "/new/") for p in old]
+        paths = old + new + ["models/index.md"]
+        self.assertTrue(index_only(paths, new, old))
+        for incomplete in (new[1:], new[:1], new + ["models/new/v1/a/training/cpu-side/extra.md"]):
+            with self.assertRaises(ValueError):
+                index_only(paths + incomplete, incomplete, old)

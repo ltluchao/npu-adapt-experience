@@ -2,7 +2,7 @@
 
 本仓库面向 AI 检索：请提交**原子、短小、可复验、可公开**的经验，而不是长篇报告。先读 [TAXONOMY.md](TAXONOMY.md) 与 [提交规范](docs/COMMIT_CONVENTIONS.md)。
 
-**模型必须开源，并且有版本号。**
+**按开源模型家族和实际适配版本投稿。** 定制工程可以贡献可复用的适配经验。请在 `Context` 写清复用的组件或关联架构，在 `Limits` 说明适用条件和验证范围。无需公开私有实现。
 
 **只允许提交两类内容：**
 
@@ -29,7 +29,7 @@
 - **新模型或新版本**先提交版本 `metadata.json` 和首篇有验证的经验。等它合入后再从最新 main 创建其余投稿，避免重复建立同一版本。
 - **同一目录多人投稿**时，每人使用独立的经验文件名。同一批相关经验可以放在一个 PR，每篇只记录一个根因或修复决策，逐篇说明证据和限制。
 - **旧分支带有索引改动**时，从最新 main 建立干净分支，仅复制本次正文及必要的元数据。不要把旧索引一并复制。正文或 metadata 存在分歧时仍需人工核对。
-- CI 拒绝将自动索引与其他文件混在同一个 PR。维护者单独修正索引时，所有链接必须与生成结果一致。
+- 普通投稿不能混入索引。维护者单独修正索引或整版迁移目录时，所有索引必须与生成结果一致，详见[合并检查单](docs/MERGE_POLICY.md#3-一个-pr-的合并检查单)。
 - **合并后无需再提索引 PR。** GitHub Actions 从最新 main 生成、验证并发布到 [okf 分支](https://github.com/npu-adapt/npu-adapt-experience/tree/okf/models)。请不要从 okf 创建投稿分支。若发布延迟，请查看 [Publish OKF](https://github.com/npu-adapt/npu-adapt-experience/actions/workflows/refresh-indexes.yml)。
 
 ## 内容底线
