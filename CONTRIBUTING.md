@@ -16,22 +16,21 @@
 1. 按 `模型 → 版本 → 硬件目标 → 训练/推理 → CPU 侧/NPU 侧` 定位；目录命名与版本来源按 [TAXONOMY.md](TAXONOMY.md)。
 2. 复制 [TAXONOMY.md](TAXONOMY.md#5-唯一固定模板experience) 的固定模板，填全 frontmatter 与 `Context`、`Analysis`、`Change`、`Verification`、`Limits` 五个标题；不增加其他二级标题，未知环境写 `unknown`。
 3. 把经验正文放到对应叶子目录。先按 [模型来源规范](TAXONOMY.md#6-metadatajson) 核对版本目录下的 `metadata.json`。通过准入的版本新增普通经验无需重复填写。缺少许可或版本依据时先补证，不得填写占位值。
-4. 在仓库根目录运行 `python scripts/sync_indexes.py`，提交正文及命令列出的索引改动。脚本按文件名排序，保留目录说明。无需改动日志或测试统计数。
-5. 本地运行：
+4. **已有合规版本只提交经验正文，不提交任何一级 `index.md`。** 新增模型、版本或硬件目标时还须提交相应的 `metadata.json`。索引在正文合入 main 后由 GitHub Actions 统一刷新。
+5. 在仓库根目录预检。命令在临时副本生成索引、验证完整知识库并运行测试，不修改工作区。
 
    ```bash
-   python scripts/sync_indexes.py --check
-   python scripts/validate_repo.py
-   python -m unittest discover -s tests -v
+   python scripts/check_submission.py --tests
    python scripts/check_commit_message.py --kind commit --range origin/main..HEAD
    ```
 
 ## 多人投稿与合并冲突
 
-- **新模型或新版本**先提交一份 PR，包含版本 `metadata.json`、首篇有验证的经验和自动生成的索引。先把正文放到真实硬件目录下的训练或推理叶子目录，脚本会补齐同一目标下的各级索引。等它合入后，其他贡献从最新 main 开始。
-- **已有目录**只需编写经验正文并运行上述命令。同模型、版本和硬件目标的一批相关经验可以放在一个 PR，仍须每篇只记录一个根因或修复决策，并逐篇说明证据和限制。
-- **更新分支时遇到冲突**先人工核对正文和元数据。若剩余冲突只涉及索引里的自动链接列表，运行 `python scripts/sync_indexes.py --resolve` 从当前文件重建。检查 `git diff`，确认两边的经验都已收录，再逐个暂存已核对的索引并重新运行校验。脚本不会暂存、提交或推送。手写说明发生冲突时先人工合并说明。
-- `--check` 只报告需要更新的索引，不写文件。CI 会通过单元测试检查目录和正文的对应关系。索引仍随正文合入 main，AI 可以直接读取。
+- **新模型或新版本**先提交版本 `metadata.json` 和首篇有验证的经验。等它合入后再从最新 main 创建其余投稿，避免重复建立同一版本。
+- **同一目录多人投稿**时，每人使用独立的经验文件名。同一批相关经验可以放在一个 PR，每篇只记录一个根因或修复决策，逐篇说明证据和限制。
+- **旧分支带有索引改动**时，从最新 main 建立干净分支，仅复制本次正文及必要的元数据。不要把旧索引一并复制。正文或 metadata 存在分歧时仍需人工核对。
+- CI 拒绝将自动索引与其他文件混在同一个 PR。维护者单独修正索引时，所有链接必须与生成结果一致。
+- **合并后无需再提索引 PR。** GitHub Actions 从最新 main 生成、验证并发布到 [okf 分支](https://github.com/npu-adapt/npu-adapt-experience/tree/okf/models)。请不要从 okf 创建投稿分支。若发布延迟，请查看 [Publish OKF](https://github.com/npu-adapt/npu-adapt-experience/actions/workflows/refresh-indexes.yml)。
 
 ## 内容底线
 
