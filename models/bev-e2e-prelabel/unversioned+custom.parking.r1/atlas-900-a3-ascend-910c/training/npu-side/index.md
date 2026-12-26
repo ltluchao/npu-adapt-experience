@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [aclnnMinDim 161002：float64 张量链路逐点上抛 fp32](aclnnmindim-float64-161002.md)

@@ -3,7 +3,7 @@ type: Experience
 kind: fix
 id: bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/bev-infos-none-frame-filter
 title: bev_infos None 异常帧跳过 + 日志反查剔除坏 clip
-summary: bev_infos None 异常帧报 permute dimension mismatch → 训练内跳帧打印 + 日志反查 `grep 'bev_infos is None, skip frame'` 提取坏 clip 名，grep -vxFf 剔除（7750→7530，剔 220 clip）；yaml 缺失跳过 clip；mp.Pool→imap_unordered 防 pipe_write 死锁。
+summary: bev_infos None 异常帧报 permute dimension mismatch → 训练内跳帧打印 + 日志反查 `grep 'bev_infos is None, skip frame'` 提取坏 clip 名，grep -vxFf 剔除（7750→7530，剔 220 clip）。
 model: bev-e2e-prelabel
 version: unversioned+custom.parking.r1
 target: atlas-900-a3-ascend-910c
@@ -11,7 +11,7 @@ stage: training
 side: cpu-side
 category: data
 status: verified
-tags: [bad-clips, skip-frame, robustness, imap-unordered]
+tags: [bad-clips, skip-frame, robustness]
 stack_npu: Atlas 900 A3 / Ascend 910C（7 卡 14 die）
 stack_os: unknown
 stack_python: "3.11.14"
@@ -33,9 +33,8 @@ updated: 2026-12-22
 
 ## Change
 
-- 训练内：异常帧跳过并打印 `bev_infos is None, skip frame: <clip>`。
+- 训练内：对 `bev_infos is None` 的帧跳过并打印 `bev_infos is None, skip frame: <clip>`。
 - 数据治理：`grep 'bev_infos is None, skip frame' 日志 | sed 's/.*skip frame: //' | cut -d_ -f1-3 | sort -u > bad_clips.txt`，再 `grep -vxFf bad_clips.txt` 从数据列表剔除——7750→7530（剔 220 clip）。
-- yaml 缺失的 clip 跳过；数据预处理 mp.Pool → imap_unordered 防 pipe_write 死锁。
 
 ## Verification
 
