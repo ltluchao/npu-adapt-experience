@@ -1,0 +1,37 @@
+name: Publish OKF
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-okf
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild and verify the complete knowledge base
+        run: |
+          python scripts/sync_indexes.py
+          python scripts/sync_indexes.py --check
+          python scripts/validate_repo.py
+      - name: Publish only the verified bundle
+        run: python scripts/publish_okf.py

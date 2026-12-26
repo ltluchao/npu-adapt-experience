@@ -9,6 +9,12 @@
 
 经验中的 `verified` 表示原始贡献者有实测依据，不代表本仓库独立复跑。
 
+## AI 读取与投稿
+
+- **AI 请读取 [okf 分支的 models/index.md](https://github.com/npu-adapt/npu-adapt-experience/blob/okf/models/index.md)**。完整知识库可用 `git clone --single-branch --branch okf https://github.com/npu-adapt/npu-adapt-experience.git` 获取。索引与正文来自同一次校验通过的快照。
+- **贡献者向 main 投稿，已有合规版本只提交经验正文，不提交 index.md。** 首次引入模型、版本或硬件目标时另附必要的 `metadata.json`。本地运行 `python scripts/check_submission.py --tests` 预检。
+- 合入 main 后自动发布。main 中保留的旧索引用于保留目录说明，可能滞后。发布失败时 okf 继续提供上一份完整快照，详见 [发布记录](https://github.com/npu-adapt/npu-adapt-experience/actions/workflows/refresh-indexes.yml)。
+
 ## 怎么定位
 
 ```text
