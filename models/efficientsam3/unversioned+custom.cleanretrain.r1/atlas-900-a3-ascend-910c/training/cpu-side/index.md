@@ -2,4 +2,6 @@
 
 # Concepts
 
-* [容器必须挂全 NPU 设备节点并加大 shm](container-device-nodes-and-shm.md)
+* [PYTHONPATH 追加而非覆盖（覆盖会丢 CANN tbe 模块）](pythonpath-append-not-overwrite.md)
+* [落位自检拦截静默 CPU 回退](sanity-check-device-landing.md)
+* [单卡 NPU 容器补齐设备映射后恢复 aclInit](container-device-nodes-and-shm.md)

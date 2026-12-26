@@ -2,8 +2,8 @@
 type: Experience
 kind: fix
 id: efficientsam3/unversioned+custom.cleanretrain.r1/atlas-900-a3-ascend-910c/training/cpu-side/container-device-nodes-and-shm
-title: 容器必须挂全 NPU 设备节点并加大 shm
-summary: 缺 /dev/davinci_manager、/dev/devmm_svm、/dev/hisi_hdc 任一节点即 aclInit failed 507008；默认 64MB shm 下 dataloader worker Bus error，需 --ipc host --shm-size=32g；非 root 运行报 hccl 错误，用 root。
+title: 单卡 NPU 容器补齐设备映射后恢复 aclInit
+summary: 在 EfficientSAM3 单卡容器中遇到 aclInit failed 507008。按该环境配置管理节点和获分配的设备后，容器内初始化成功。
 model: efficientsam3
 version: unversioned+custom.cleanretrain.r1
 target: atlas-900-a3-ascend-910c
@@ -11,7 +11,7 @@ stage: training
 side: cpu-side
 category: environment
 status: verified
-tags: [docker, device-nodes, shm, aclinit]
+tags: [docker, device-nodes, aclinit]
 stack_npu: Ascend 910 单卡（/dev/davinci0）
 stack_os: Ubuntu 22.04 aarch64
 stack_python: "3.11"
@@ -25,23 +25,20 @@ updated: 2026-12-22
 
 ## Context
 
-- EfficientSAM3 在容器内跑推理对齐与训练；交付 README 的常见问题表记录了两类高频启动失败。
+- EfficientSAM3 单卡适配时，启动记录将 `aclInit failed 507008` 与容器设备映射缺失关联。
 
 ## Analysis
 
-- NPU 运行时初始化依赖四个设备节点：driver/dcmi/npu-smi 之外还必须挂 `/dev/davinci_manager`、`/dev/devmm_svm`、`/dev/hisi_hdc`、`/dev/davinci0`；缺任一节点报 `aclInit failed 507008`。
-- 默认容器共享内存 64MB，dataloader 多 worker 场景溢出报 `DataLoader worker ... Bus error`。
-- 非 root 用户缺设备访问权限，表现为 hccl 相关报错。
+- 容器内需要能访问运行时管理节点和作业获分配的计算设备。不能只根据错误码判定缺少哪一个节点。
 
 ## Change
 
-- docker run 补齐四设备节点 + `--ipc host --shm-size=32g`，并以 root 运行容器。
+- 在该单卡环境下为容器映射 `/dev/davinci_manager`、`/dev/devmm_svm`、`/dev/hisi_hdc` 和分配的 `/dev/davinci0`。其他机器应由部署平台根据设备分配和访问策略确定映射。
 
 ## Verification
 
-- 按此配置容器内 aclInit 成功、训练与推理对齐全流程跑通（S3 对齐 + S6 训练见 `../npu-side/hccl-backend-registration.md`）。
+- 配置后的容器内 aclInit 成功，推理和训练链路跑通。记录来自整套容器配置，未逐项移除设备验证。
 
 ## Limits
 
-- shm 大小按模型/数据规模调整；同机多容器共享 /dev/shm 时注意总量。
-
+- 原运行还调整了共享内存并使用 root 用户，未做普通用户对照。无法据此推断必须使用 root 或放开全部设备访问权限。

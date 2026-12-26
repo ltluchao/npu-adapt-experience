@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [Triton 顶层导入加守卫降级，focal loss 走纯 torch 路径](triton-guard-focal-loss.md)
