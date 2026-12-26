@@ -2,6 +2,7 @@
 
 # Concepts
 
+* [Rewarder 并行脚本覆盖外层设备选择，DEV_BASE/LIST 已串联主启动、驱动与补跑（合成回归通过、待 NPU 全链路复跑）](child-launchers-overwrite-device-visibility.md)
 * [Captioner 内存帧直传跳过临时 PNG 往返，静态 4+4 非同窗观测 30.12→27.32 min](in-memory-frames-bypass-intermediate-png.md)
 * [Rewarder dense 20 条按历史任务成本做 LPT 分片，离线 makespan 317.4→250.1 s、实测 wall 247 s](lpt-cost-aware-sharding-for-rewarder-batches.md)
 * [MFU 分母误用 prefill 形状峰值 337 TFLOPS，改实测稠密 GEMM 319.3 后 terminal 为 26.6%；工具与报告已同步，逐次基准仍缺](mfu-denominator-dense-gemm-peak.md)
