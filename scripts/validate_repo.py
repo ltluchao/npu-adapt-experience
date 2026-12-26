@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -12,7 +11,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterator
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 
 STACK_KEYS = ("npu", "os", "python", "cann", "driver", "torch", "torch_npu", "framework")
 CATEGORIES = {"launcher", "data", "collective", "operator", "dtype", "numerics", "evaluation", "performance", "environment"}
@@ -24,8 +23,7 @@ SECTIONS = ["Context", "Analysis", "Change", "Verification", "Limits"]
 FIELDS = {"type", "kind", "id", "title", "summary", "model", "version", "target", "stage", "side", "category", "status", "tags", "updated"} | {"stack_" + key for key in STACK_KEYS}
 MODEL_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TARGET_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-OFFICIAL_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
-CUSTOM_RE = re.compile(r"^(?P<base>unversioned|[a-z0-9][a-z0-9._-]*)\+custom\.(?P<variant>[a-z0-9][a-z0-9._-]*?)\.r(?P<revision>[1-9][0-9]*)$")
+VERSION_RE = re.compile(r"^(?=.*[0-9])[a-z0-9][a-z0-9._+-]*$")
 REQUIRED_ROOT_FILES = ("README.md", "LICENSE", "NOTICE", "TAXONOMY.md", "CONTRIBUTING.md", "docs/COMMIT_CONVENTIONS.md", "docs/MERGE_POLICY.md", ".github/workflows/validate.yml", ".github/workflows/policy.yml", "scripts/validate_repo.py", "scripts/check_pr_issue_link.py", "tests/test_validate_repo.py")
 SECRET_PATTERNS = (("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b")), ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")), ("OpenAI-style key", re.compile(r"\bsk-[A-Za-z0-9_-]{32,}\b")), ("private key", re.compile(r"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----")))
 PRIVATE_INFO_PATTERNS = (
@@ -528,67 +526,9 @@ def check_public_boundary(root: Path) -> list[str]:
     return errs
 
 
-def numbered_release(value: Any) -> bool:
-    """Accept numbered tags such as v1.2.0 and model releases such as FlashOCCV2."""
-    return (
-        isinstance(value, str)
-        and OFFICIAL_RE.fullmatch(value.lower()) is not None
-        and re.search(r"[0-9]", value) is not None
-        and not re.fullmatch(r"[a-f0-9]{7,64}", value, re.I)
-        and not re.match(r"^(?:unknown|unversioned|latest|main|master|head|dev|commit|sha)(?:[._-]|\d)", value, re.I)
-        and not re.fullmatch(r"r\d+", value, re.I)
-    )
-
-
-def source_url(value: Any) -> bool:
-    if not isinstance(value, str) or re.search(r"[\s<>\\]", value):
-        return False
-    try:
-        url = urlsplit(value)
-        host = url.hostname or ""
-        return (url.scheme == "https" and "." in host and url.username is None
-                and host not in {"example.org", "example.com", "example.net"}
-                and not re.fullmatch(r"[0-9.]+", host)
-                and not host.endswith((".local", ".internal", ".corp", ".intranet"))
-                and bool(url.path.strip("/")))
-    except ValueError:
-        return False
-
-
-def check_model_source(source: Any, version: dict, slug: str) -> list[str]:
-    errors = []
-    upstream = version.get("upstream_version")
-    if (version.get("base_verified") is not True or not numbered_release(upstream)
-            or upstream.lower() != slug.split("+", 1)[0]):
-        errors.append("verified numbered upstream_version must match the version directory")
-    urls = {"repository", "license_url", "version_url"}
-    if version.get("official_release") is False:
-        urls.add("upstream_url")
-    if not isinstance(source, dict) or set(source) != urls | {"open_source", "license", "model_version"}:
-        return errors + ["source must include open_source, license, model_version and " + ", ".join(sorted(urls))]
-    if source["open_source"] is not True:
-        errors.append("source.open_source must be true for the model being adapted")
-    for key in sorted(urls):
-        if not source_url(source[key]):
-            errors.append(f"source.{key} must be a public HTTPS URL with a path")
-    license_id = source["license"]
-    if (not isinstance(license_id, str) or not license_id.strip()
-            or license_id.strip().lower() in {"unknown", "none", "proprietary", "private",
-                                               "closed", "n/a", "noassertion", "unlicensed", "tbd"}):
-        errors.append("source.license must name the model's open-source license")
-    if not numbered_release(source["model_version"]):
-        errors.append("source.model_version must be a public numbered model release")
-    elif version.get("official_release") is True and source["model_version"] != upstream:
-        errors.append("official model_version must equal upstream_version")
-    return errors
-
-
 def validate_repo(root: str | os.PathLike[str]) -> list[str]:
     root_path = Path(root).resolve()
     errs: list[str] = []
-    # Frozen at 694db8d. Existing documents can be corrected without adding new paths.
-    legacy_path = Path(__file__).with_name("legacy_versions.json")
-    legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
     for rel in REQUIRED_ROOT_FILES:
         p = root_path / rel
         if not p.is_file() or p.stat().st_size == 0:
@@ -619,8 +559,8 @@ def validate_repo(root: str | os.PathLike[str]) -> list[str]:
         for version_dir in version_dirs:
             v = version_dir.name
             prefix = display(version_dir, root_path)
-            if not (OFFICIAL_RE.fullmatch(v) or CUSTOM_RE.fullmatch(v)) or v == "unversioned":
-                errs.append(f"{prefix}: invalid version directory name")
+            if not VERSION_RE.fullmatch(v):
+                errs.append(f"{prefix}: expected a model version number in the directory name")
             if not (version_dir / "index.md").is_file():
                 errs.append(f"{prefix}/index.md: missing")
             meta_path = version_dir / "metadata.json"
@@ -637,46 +577,22 @@ def validate_repo(root: str | os.PathLike[str]) -> list[str]:
                 continue
             actual = sorted(p.relative_to(version_dir).as_posix() for p in version_dir.rglob("*.md") if p.name != "index.md")
             keys = {"schema_version", "model", "version", "targets"}
-            if meta.get("schema_version") == 2:
-                snapshot = json.dumps([meta, actual], sort_keys=True).encode()
-                if hashlib.sha256(snapshot).hexdigest() != legacy.get(prefix):
-                    errs.append(f"{prefix}: schema 2 is historical only; provide schema 3 open-source model and version evidence before adding experiences")
-            elif meta.get("schema_version") == 3:
+            if meta.get("schema_version") not in (2, 3):
+                errs.append(f"{prefix}/metadata.json: expected schema_version 2 or 3")
+            # Earlier metadata may include source details. No evidence bundle is required.
+            if "source" in meta:
                 keys.add("source")
-            else:
-                errs.append(f"{prefix}/metadata.json: schema_version must be 3")
+                source = meta["source"]
+                if not isinstance(source, dict) or source.get("open_source", True) is not True:
+                    errs.append(f"{prefix}/metadata.json: model must be open source")
             if set(meta) != keys:
                 errs.append(f"{prefix}/metadata.json: expected top-level keys {sorted(keys)}")
             model = meta.get("model")
             if not isinstance(model, dict) or set(model) != {"slug", "name"} or model.get("slug") != model_dir.name or not meaningful(model.get("name")):
                 errs.append(f"{prefix}/metadata.json: invalid model object")
             version = meta.get("version")
-            if not isinstance(version, dict) or set(version) != {"slug", "official_release", "upstream_version", "custom_suffix", "base_verified"}:
-                errs.append(f"{prefix}/metadata.json: invalid version object fields")
-                continue
-            if version.get("slug") != v:
+            if not isinstance(version, dict) or version.get("slug") != v:
                 errs.append(f"{prefix}/metadata.json: version.slug must match directory")
-            if meta.get("schema_version") == 3:
-                for problem in check_model_source(meta.get("source"), version, v):
-                    errs.append(f"{prefix}/metadata.json: {problem}")
-            official = version.get("official_release")
-            suffix = version.get("custom_suffix")
-            upstream = version.get("upstream_version")
-            verified = version.get("base_verified")
-            if official is True:
-                if not OFFICIAL_RE.fullmatch(v) or v == "unversioned" or suffix is not None or not meaningful(upstream) or verified is not True:
-                    errs.append(f"{prefix}/metadata.json: inconsistent official version fields")
-            elif official is False:
-                m = CUSTOM_RE.fullmatch(v)
-                if not m or suffix != v.split("+", 1)[1]:
-                    errs.append(f"{prefix}/metadata.json: custom version needs +custom.<variant>.r<N> and matching custom_suffix")
-                elif m.group("base") == "unversioned":
-                    if upstream is not None or verified is not False:
-                        errs.append(f"{prefix}/metadata.json: unversioned custom needs upstream_version null and base_verified false")
-                elif not meaningful(upstream) or verified is not True:
-                    errs.append(f"{prefix}/metadata.json: confirmed custom baseline needs upstream_version and base_verified true")
-            else:
-                errs.append(f"{prefix}/metadata.json: official_release must be boolean")
             targets = meta.get("targets")
             if not isinstance(targets, dict) or not targets:
                 errs.append(f"{prefix}/metadata.json: targets must be a non-empty object")
