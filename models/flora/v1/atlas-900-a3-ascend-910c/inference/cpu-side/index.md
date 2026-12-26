@@ -11,4 +11,5 @@
 * [Captioner 角色从静态分片改为队列深度反馈双向调度，276.0→81.3 min 但 die 数从 3 变 4](queue-depth-feedback-dynamic-role-scheduling.md)
 * [Rewarder 多 die 并行选择：整模型放得下时用数据并行提吞吐，PP2×2 仅作 4 相机 rubric 的容量探针](rewarder-parallelism-pipeline-capacity-data-parallel-throughput.md)
 * [Rewarder rubric 的 --no-thinking opt-in：单集 job_s 401→6.2 s，10/10 可解析但仅 7/10 同分](rubric-no-thinking-decode-and-parser-fallback.md)
+* [Session 常驻两阶段：外挂 daemon 综合观测 wall 4.3→2.77 h，生产 CLI 全量日志补证复用、但不证明纯加速](session-residency-two-stage-annotation-pipeline.md)
 * [Captioner 错峰角色切换限制并发加载，8 die 从 35.45 降到 28.75 min，但收益不能全归错峰](stagger-captioner-role-switches-with-max-caption-dies.md)
