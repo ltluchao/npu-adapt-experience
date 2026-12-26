@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "flora",
+    "name": "Flora"
+  },
+  "version": {
+    "slug": "v1",
+    "official_release": true,
+    "upstream_version": "v1",
+    "custom_suffix": null,
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}

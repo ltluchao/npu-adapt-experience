@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "yolo26",
+    "name": "YOLO26-seg (ultralytics)"
+  },
+  "version": {
+    "slug": "8.4.11+custom.multispectral-seg.r1",
+    "official_release": false,
+    "upstream_version": "8.4.11",
+    "custom_suffix": "custom.multispectral-seg.r1",
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}

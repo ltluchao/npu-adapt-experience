@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "flashocc",
+    "name": "FlashOCC"
+  },
+  "version": {
+    "slug": "flashoccv2+custom.fisheye.r1",
+    "official_release": false,
+    "upstream_version": "FlashOCCV2",
+    "custom_suffix": "custom.fisheye.r1",
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}
