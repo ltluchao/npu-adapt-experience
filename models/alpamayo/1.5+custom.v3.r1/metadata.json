@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "alpamayo",
+    "name": "Alpamayo"
+  },
+  "version": {
+    "slug": "1.5+custom.v3.r1",
+    "official_release": false,
+    "upstream_version": "1.5",
+    "custom_suffix": "custom.v3.r1",
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}
