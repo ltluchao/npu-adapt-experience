@@ -3,7 +3,7 @@ type: Experience
 kind: fix
 id: internimage/unversioned+custom.od-2d.r1/atlas-900-a3-ascend-910c/inference/npu-side/mmdataparallel-bypass-capability-hardcode
 title: 推理入口绕开 MMDataParallel 包装（CUDA 语义阻断 NPU 迁移）
-summary: 单卡推理不需要也不该用 mmdet 的 MMDataParallel 包装（CUDA 语义） → 删包装改 model.to('npu:0') + transfer_to_npu()，端到端输出与 GPU 逐位一致。capability 查表落空是同次交付的另一独立问题，另见 `cuda-capability-shm-size-hardcode.md`。
+summary: 单卡推理不需要也不该用 mmdet 的 MMDataParallel 包装（CUDA 语义） → 删包装改 model.to('npu:0') + transfer_to_npu()，端到端对照中数值字段 MAE=0，遮挡标志存在差异。capability 查表落空是同次交付的另一独立问题，另见 `cuda-capability-shm-size-hardcode.md`。
 model: internimage
 version: unversioned+custom.od-2d.r1
 target: atlas-900-a3-ascend-910c
@@ -34,11 +34,11 @@ updated: 2026-12-25
 
 ## Change
 
-- 推理入口脚本：删 `MMDataParallel` 包装，改 `model.to('npu:0')` + 头部 `import torch_npu; transfer_to_npu()`。
+- 推理入口脚本：删 `MMDataParallel` 包装，改 `model.to('npu:0')` + 头部 启用 `torch_npu.contrib.transfer_to_npu` 迁移适配。
 
 ## Verification
 
-- flash 推理在 NPU 跑通；与 `dcnv4-torch-pure-dropin.md` 条目共用同一次端到端验证：GPU vs NPU 输出 JSON 框数全等、数值逐位一致（MAE=0）。
+- flash 推理在 NPU 跑通；与 `dcnv4-torch-pure-dropin.md` 条目共用同一次端到端验证：GPU vs NPU 输出 JSON 框数全等、数值字段 MAE=0，部分遮挡标志不同，不能推断文件完全一致。
 
 ## Limits
 
