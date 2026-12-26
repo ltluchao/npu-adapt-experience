@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "bevfusion",
+    "name": "BEVFusion"
+  },
+  "version": {
+    "slug": "custom.od.r1",
+    "official_release": false,
+    "upstream_version": null,
+    "custom_suffix": "custom.od.r1",
+    "base_verified": false,
+    "relationship": "component",
+    "related_models": [
+      "bevdepth"
+    ]
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}

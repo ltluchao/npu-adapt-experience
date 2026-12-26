@@ -48,4 +48,4 @@ updated: 2026-12-25
 - 必须用 torch cpu 版（torch==2.6.0+cpu），NPU 能力由 torch_npu 提供；torch_npu 2.6.0.post5 严格匹配 CANN 8.5.0。
 - 该开关与机制仅存在于 torch 2.5 及以上；torch 2.1.0 交付主栈不受影响（同结论在推理交付侧复用，见 `../../inference/npu-side/pointops-torch-npu-bootstrap.md`）。
 - torch_scatter 相关的两个独立根因已拆条另见：`torch26-torch-scatter-abi-rebuild.md`（预编译 wheel ABI 失配 → 源码重编译）、`torch26-scatter-lazy-import-oserror.md`（OSError 逃逸 ImportError 兜底 → lazy import 解耦）。
-- bevfusion-od-autolabel 交付同栈（2.6.0+cpu）在其 Dockerfile 层也有配套处理，见 `../../../../../bevfusion-od-autolabel/unversioned+custom.od-autolabel.r1/atlas-900-a3-ascend-910c/training/cpu-side/dockerfile-cann-build-chain.md`。
+- BEVFusion 定制检测工程同栈（2.6.0+cpu）在其 Dockerfile 层也有配套处理，见 `../../../../../bevfusion/custom.od.r1/atlas-900-a3-ascend-910c/training/cpu-side/dockerfile-cann-build-chain.md`。
