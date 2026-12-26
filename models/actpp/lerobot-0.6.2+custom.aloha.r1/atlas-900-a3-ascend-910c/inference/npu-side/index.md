@@ -2,4 +2,4 @@
 
 # Concepts
 
-<!-- no concepts directly in this directory yet -->
+* [autocast 按 cuda 写死时 NPU 混合精度静默失效](autocast-device-type-npu.md)

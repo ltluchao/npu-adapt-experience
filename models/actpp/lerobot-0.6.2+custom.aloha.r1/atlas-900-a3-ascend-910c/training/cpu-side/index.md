@@ -2,4 +2,6 @@
 
 # Concepts
 
-* [离线环境启动联网探测卡死与 av 版本漂移](offline-env-hf-hub-and-av-pin.md)
+* [cudnn.deterministic 对 NPU 无效，确定性训练开关需替换](npu-deterministic-backward-knob.md)
+* [A3 一卡双 die 的 ASCEND_VISIBLE_DEVICES 映射](npu-chip-mapping-ascend-visible-devices.md)
+* [离线 NPU 镜像启动时版本探测长时间等待](offline-env-hf-hub-and-av-pin.md)

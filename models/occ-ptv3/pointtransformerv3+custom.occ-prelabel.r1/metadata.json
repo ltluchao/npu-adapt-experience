@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "model": {
+    "slug": "occ-ptv3",
+    "name": "PointTransformerV3 (OCC prelabel, Pointcept)"
+  },
+  "version": {
+    "slug": "pointtransformerv3+custom.occ-prelabel.r1",
+    "official_release": false,
+    "upstream_version": "PointTransformerV3",
+    "custom_suffix": "custom.occ-prelabel.r1",
+    "base_verified": true
+  },
+  "targets": {
+    "atlas-900-a3-ascend-910c": {
+      "display": "Atlas 900 A3 SuperPoD / Ascend 910C"
+    }
+  }
+}
