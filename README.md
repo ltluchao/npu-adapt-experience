@@ -37,6 +37,8 @@ models/
 
 **按开源模型家族归类，标明实际适配的版本。** 基于开源模型改造的工程也可以贡献可复用经验。定制版的实测结果仅代表该工程；仅借鉴架构时注明“架构关联”。
 
+BEV 定制工程按 [BEVFusion 组件复用](https://github.com/npu-adapt/npu-adapt-experience/tree/okf/models/bevfusion) 和 [MapTR 架构关联](https://github.com/npu-adapt/npu-adapt-experience/tree/okf/models/maptr) 检索。已有收藏和向量库可按[旧路径与经验 ID 对照](docs/BEV_MIGRATION.md)更新。
+
 ## 经验模板
 
 每条 `Experience` 的 frontmatter 字段固定：
