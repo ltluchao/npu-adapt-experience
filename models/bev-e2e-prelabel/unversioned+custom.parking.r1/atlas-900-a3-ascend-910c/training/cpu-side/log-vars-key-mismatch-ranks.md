@@ -3,7 +3,7 @@ type: Experience
 kind: fix
 id: bev-e2e-prelabel/unversioned+custom.parking.r1/atlas-900-a3-ascend-910c/training/cpu-side/log-vars-key-mismatch-ranks
 title: loss log variables are different across GPUs：tensor([0.0]) 判 False
-summary: `if attr_loss:` 对 tensor([0.0]) 判 False——无正样本的 rank 不往 loss_map_attr_* 键集合加项，各 rank log_vars 键集合不一致；~L3265 改 `is not None`；同文件 ~L3291 f-string 嵌套 bug 使 key 变字面量，需同批修。
+summary: `if attr_loss:` 对 tensor([0.0]) 判 False——无正样本的 rank 不往 loss_map_attr_* 键集合加项，各 rank log_vars 键集合不一致。改为显式判断 None。
 model: bev-e2e-prelabel
 version: unversioned+custom.parking.r1
 target: atlas-900-a3-ascend-910c
@@ -11,7 +11,7 @@ stage: training
 side: cpu-side
 category: collective
 status: verified
-tags: [log-vars, truthiness, multi-rank, f-string]
+tags: [log-vars, truthiness, multi-rank]
 stack_npu: Atlas 900 A3 / Ascend 910C（7 卡 14 die）
 stack_os: unknown
 stack_python: "3.11.14"
@@ -30,18 +30,16 @@ updated: 2026-12-22
 ## Analysis
 
 - `if attr_loss:` 对 `tensor([0.0])` 判 False：无正样本的 rank 不往 loss_map_attr_* 键集合加项，各 rank 的 log_vars 键集合不一致，mmdet 的逐 rank 日志比较失败。
-- 同文件 ~L3291 还有一处 f-string 嵌套 bug：`{f'f"{prefix}loss_line{suffix}"'}` 使 key 变成字面量字符串——同属「log_vars 键不一致」现象。
 
 ## Change
 
-- ~L3265：`if attr_loss:` → `if attr_loss is not None`。
-- ~L3291：`{f'f"{prefix}loss_line{suffix}"'}` → `f'{prefix}loss_line{suffix}'`。
+- 定位生成 `loss_map_attr_*` 的分支，搜索 `if attr_loss:`。`if attr_loss:` → `if attr_loss is not None`。
 
 ## Verification
 
-- 多卡训练不再报该错。
+- 修改后多卡训练不再报该错。同期还有日志键格式改动，未做单变量复验。
 
 ## Limits
 
-- 对张量做真值判断的写法在项目其他位置可能残留；多 rank 键集合不一致类报错应优先排查条件分支。
+- 原记录没有给出完整函数名，按上述键前缀和条件定位。对张量做真值判断的写法在项目其他位置可能残留；多 rank 键集合不一致类报错应优先排查条件分支。
 
