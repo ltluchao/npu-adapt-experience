@@ -2,4 +2,5 @@
 
 # Concepts
 
-* [16 die 组网初始化超时与网卡选择（rank num 16 vs list size 15）](hccl-connect-timeout-16die.md)
+* [bev_infos None 异常帧跳过 + 日志反查剔除坏 clip](bev-infos-none-frame-filter.md)
+* [HCCL 16 die 组网缺少一个 rank 时以 14 die 配置恢复训练](hccl-connect-timeout-16die.md)
