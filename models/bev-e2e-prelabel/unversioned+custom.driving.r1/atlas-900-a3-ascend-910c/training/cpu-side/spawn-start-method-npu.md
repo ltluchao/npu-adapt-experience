@@ -2,8 +2,8 @@
 type: Experience
 kind: fix
 id: bev-e2e-prelabel/unversioned+custom.driving.r1/atlas-900-a3-ascend-910c/training/cpu-side/spawn-start-method-npu
-title: NPU 环境 fork 派生不安全，按后端分支切换 spawn/fork
-summary: torch fork 派生在 torch_npu 已初始化的进程里复制 NPU 状态不安全导致 segfault；tools/train_e2e.py __main__ 按 is_npu_env() 分支 spawn/fork（GPU 侧保持 fork，大数据集内存考虑），数据集生成 NPU 分支串行 + workers_per_gpu=0。
+title: NPU 多进程数据加载崩溃时用单进程取数规避
+summary: 多进程取数出现段错误或序列化失败时，串行生成数据并设置 workers_per_gpu=0。该组合完成了多卡验证，未单独验证 spawn 的作用。
 model: bev-e2e-prelabel
 version: unversioned+custom.driving.r1
 target: atlas-900-a3-ascend-910c
@@ -29,19 +29,11 @@ updated: 2026-12-22
 
 ## Analysis
 
-- torch multiprocessing 默认 fork；fork 派生进程在 torch_npu 已初始化的进程里复制 NPU 运行时状态不安全，触发 segfault。
-- GPU 侧反而刻意用 fork：commit 644d109「修改为 fork 模式解决大数据集加载后内存问题」——fork 共享页省内存，spawn 不行。
+- 多进程加载需要派生进程或序列化数据集。现有记录不能区分运行时状态继承与序列化问题。
 
 ## Change
 
-- tools/train_e2e.py `__main__` 按后端分支：
-  ```python
-  if is_npu_env():
-      torch.multiprocessing.set_start_method("spawn")
-  else:
-      torch.multiprocessing.set_start_method("fork")
-  ```
-- desay_map_dataset.py generate_data_infos 增加 NPU 分支串行处理；NPU config `workers_per_gpu=0`。
+- 在数据集构建阶段串行生成数据描述，将 NPU 配置设为 `workers_per_gpu=0`，由主进程加载数据。入口同时设置了 `spawn`，但该配置不派生 DataLoader worker。
 
 ## Verification
 
